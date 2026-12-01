@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>星屑プロンプト図書館｜#れおらプロンプト</title>
+<style>
+  :root{
+    --navy:#0c0f24; --navy2:#141838; --ivory:#f7f1e5; --rose:#e8b4a0; --gold:#d9b36a; --coral:#f0a58e;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
+    background:
+      radial-gradient(2px 2px at 12% 22%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 68% 12%, #ffe9c9 50%, transparent 51%),
+      radial-gradient(2px 2px at 84% 34%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 34% 8%, #ffd9ec 50%, transparent 51%),
+      radial-gradient(2px 2px at 52% 28%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 92% 8%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 24% 40%, #ffe9c9 50%, transparent 51%),
+      linear-gradient(180deg, var(--navy) 0%, var(--navy2) 55%, #1d1440 100%);
+    color:var(--ivory); min-height:100vh; padding:48px 16px 64px;
+  }
+  header{ text-align:center; max-width:760px; margin:0 auto 40px; }
+  header .feather{ font-size:40px; }
+  h1{ font-size:32px; letter-spacing:.12em; color:var(--rose); margin:10px 0 6px; font-weight:600;}
+  header .tag{ color:var(--gold); letter-spacing:.2em; font-size:14px; }
+  header p{ margin-top:16px; line-height:1.9; font-size:15px; color:#e9e2d2; }
+  main{ max-width:760px; margin:0 auto; display:grid; gap:22px; }
+  .card{
+    background:rgba(247,241,229,.06);
+    border:1px solid rgba(217,179,106,.45);
+    border-radius:14px; padding:22px 22px 18px;
+    backdrop-filter: blur(2px);
+  }
+  .card-head{ display:flex; align-items:center; gap:10px; }
+  .card-head .emoji{ font-size:24px; }
+  .card-head h2{ font-size:20px; color:var(--rose); letter-spacing:.06em; font-weight:600;}
+  .chips{ margin:10px 0 8px; display:flex; gap:8px; flex-wrap:wrap; }
+  .chip{ font-size:12px; border:1px solid rgba(232,180,160,.6); color:var(--coral);
+         border-radius:999px; padding:2px 10px; letter-spacing:.05em;}
+  .desc{ line-height:1.8; font-size:14.5px; color:#efe8d8; }
+  details{ margin-top:12px; }
+  summary{ cursor:pointer; color:var(--gold); font-size:14px; letter-spacing:.05em; }
+  pre{
+    white-space:pre-wrap; word-break:break-word; margin-top:10px;
+    background:rgba(12,15,36,.65); border:1px solid rgba(217,179,106,.3);
+    border-radius:10px; padding:14px; font-size:13.5px; line-height:1.8;
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif; color:#f3edde;
+    max-height:420px; overflow:auto;
+  }
+  .copy-btn{
+    margin-top:14px; background:linear-gradient(135deg, var(--rose), var(--gold));
+    color:#23130a; border:none; border-radius:999px; padding:10px 22px;
+    font-size:14.5px; letter-spacing:.08em; cursor:pointer; font-family:inherit; font-weight:600;
+  }
+  .copy-btn:active{ transform:scale(.97); }
+  .copied{ margin-left:10px; color:var(--gold); font-size:13.5px; opacity:0; transition:opacity .3s; }
+  .copied.show{ opacity:1; }
+  footer{ text-align:center; margin-top:44px; color:#bdb49c; font-size:13px; line-height:1.9; }
+</style>
+</head>
+<body>
+<header>
+  <div class="feather">🪶</div>
+  <h1>星屑プロンプト図書館</h1>
+  <div class="tag">#れおらプロンプト</div>
+  <p>幻想イラストの生成プロンプトを配布しています。<br>
+  どのプロンプトも「キャラクター差し替え欄」にご自身のキャラクター設定を入れるだけで使えます。<br>
+  衣装・背景・構図はそのままお使いください。</p>
+</header>
+<main>
+
+    <article class="card">
+      <div class="card-head">
+        <span class="emoji">🪶</span>
+        <h2>羽根ペンの星屑アトリエ</h2>
+      </div>
+      <div class="chips"><span class="chip">16:9</span><span class="chip">レビュー 90/100</span><span class="chip">キャラクター差し替え式</span></div>
+      <p class="desc">ローズゴールドの羽根ペンの木々と、インク色の水面に広がる波紋。書かれかけの物語が舞う、創作のアトリエ。</p>
+      <details>
+        <summary>プロンプト全文を開く</summary>
+        <pre id="prompt-atelier"></pre>
+      </details>
+      <button class="copy-btn" data-key="atelier">プロンプトをコピー</button>
+      <span class="copied" id="copied-atelier">コピーしました ✨</span>
+    </article>
+    <article class="card">
+      <div class="card-head">
+        <span class="emoji">💎</span>
+        <h2>虹色の天空ダイヤ城</h2>
+      </div>
+      <div class="chips"><span class="chip">16:9</span><span class="chip">レビュー 94/100</span><span class="chip">キャラクター差し替え式</span></div>
+      <p class="desc">ダイヤモンドのお城が虹色に輝く天空の世界。雲海と果てしない浮遊都市を見渡すテラスで。</p>
+      <details>
+        <summary>プロンプト全文を開く</summary>
+        <pre id="prompt-castle"></pre>
+      </details>
+      <button class="copy-btn" data-key="castle">プロンプトをコピー</button>
+      <span class="copied" id="copied-castle">コピーしました ✨</span>
+    </article>
+    <article class="card">
+      <div class="card-head">
+        <span class="emoji">🔮</span>
+        <h2>水晶の夜アトリエ</h2>
+      </div>
+      <div class="chips"><span class="chip">3:4</span><span class="chip">レビュー 88/100</span><span class="chip">キャラクター差し替え式</span></div>
+      <p class="desc">夜のアトリエで見つけた水晶の中には、小さく丸まった自分自身。のぞき込む驚きと好奇心の一枚。</p>
+      <details>
+        <summary>プロンプト全文を開く</summary>
+        <pre id="prompt-crystal"></pre>
+      </details>
+      <button class="copy-btn" data-key="crystal">プロンプトをコピー</button>
+      <span class="copied" id="copied-crystal">コピーしました ✨</span>
+    </article>
+    <article class="card">
+      <div class="card-head">
+        <span class="emoji">❄️</span>
+        <h2>雪庭園とオーロラ</h2>
+      </div>
+      <div class="chips"><span class="chip">16:9</span><span class="chip">レビュー 94/100</span><span class="chip">キャラクター差し替え式</span></div>
+      <p class="desc">雪化粧の庭園テラスから見渡す雪の街並みと、緑とピンクに輝くオーロラの空。</p>
+      <details>
+        <summary>プロンプト全文を開く</summary>
+        <pre id="prompt-snow"></pre>
+      </details>
+      <button class="copy-btn" data-key="snow">プロンプトをコピー</button>
+      <span class="copied" id="copied-snow">コピーしました ✨</span>
+    </article>
+    <article class="card">
+      <div class="card-head">
+        <span class="emoji">🌹</span>
+        <h2>TWEED BERRY</h2>
+      </div>
+      <div class="chips"><span class="chip">3:4</span><span class="chip">レビュー 94/100</span><span class="chip">キャラクター差し替え式</span></div>
+      <p class="desc">ベリーレッドのツイードセットアップで冬のブティック街へ。カラーコード付きで細部まで固定したお買い物コーデ。</p>
+      <details>
+        <summary>プロンプト全文を開く</summary>
+        <pre id="prompt-tweed"></pre>
+      </details>
+      <button class="copy-btn" data-key="tweed">プロンプトをコピー</button>
+      <span class="copied" id="copied-tweed">コピーしました ✨</span>
+    </article>
+    <article class="card">
+      <div class="card-head">
+        <span class="emoji">🌌</span>
+        <h2>深き森の星泉</h2>
+      </div>
+      <div class="chips"><span class="chip">3:4</span><span class="chip">レビュー 93/100</span><span class="chip">キャラクター差し替え式</span></div>
+      <p class="desc">鏡のような泉に映るのは、紺色ドレスのもう一人の自分。反射の仕掛けが生きる、星降る深い森。</p>
+      <details>
+        <summary>プロンプト全文を開く</summary>
+        <pre id="prompt-spring"></pre>
+      </details>
+      <button class="copy-btn" data-key="spring">プロンプトをコピー</button>
+      <span class="copied" id="copied-spring">コピーしました ✨</span>
+    </article>
+</main>
+<footer>
+  星屑プロンプト図書館 ― 幻想背景プロンプト配布<br>
+  #れおらプロンプト
+</footer>
+<script>
+const PROMPTS = {
+ "atelier": "【キャラクター差し替え欄】\n（ここにお好みのキャラクター設定を入れてください）\n例：○○歳の女性、○○色の髪、○○の瞳、特徴的な髪飾りなど\n\n表情は知的で明るく、新しい物語を思いついたような穏やかな微笑み。\n\n衣装：「星屑アトリエの創作ドレス」。アイボリーのドレスを基調に、裾と袖口にローズゴールドの羽根ペン刺繍。ウエストにソフトコーラルのサッシュリボン、生成りのエプロン風オーバースカート。胸元に小さなインク瓶モチーフのブローチ、ごく淡い金のラメを散らす。\n\n背景：「羽根ペンの星屑アトリエ」。巨大な羽根ペンが木々のように立つ工房庭園。地面は星屑を溶かしたような淡いインク色の水面で、ローズゴールドの光が波紋になって広がる。書かれかけの物語の原稿ページが花びらのように舞い、工房の入口には薔薇のアーチ。空にはインクの雫のような星。ローズゴールド、アイボリー、ソフトコーラルを基調とした幻想的な世界。\n\n構図：横長16:9のワイドショット。人物は中央やや寄りに全身〜膝上で配置し、羽根ペンの木々と水面の波紋、薔薇のアーチが広がる構図。高品質なファンタジーアニメイラスト調、背景は適度に精細。\n\nAVOID：別人化、顔つきや髪型の変更、識別要素の欠落、衣装の変更、追加人物、余分な手足や指、崩れた手、文字・ロゴ・透かし、過度な露出、ホラー要素、強いぼかし、過剰な発光。",
+ "castle": "【キャラクター差し替え欄】\n（ここにお好みのキャラクター設定を入れてください）\n例：○○歳の女性、○○色の髪、○○の瞳、特徴的な髪飾りなど\n\n虹色のミニドレス。光を受けて虹色にきらめく軽やかな素材、ふわりと広がるスカート。髪とドレスの裾が風になびく。\n\n虹色に輝く天空のお城。お城はダイヤモンドでできており、光を屈折させて虹色の輝きを放つ。空には果てしなく続く浮遊都市が広がり、お城の下には雲海が広がる。\n\nキャラクターはお城のテラスに立ち、空を見上げている。穏やかで夢見るような微笑み。風になびかせながら、小鳥たちがそばを飛んでいく。幻想的で壮大な天空の世界。\n\n横長16:9のワイドショット。十分に引いたカメラで、テラスに立つキャラクターとダイヤモンドのお城、果てしなく続く浮遊都市と雲海のスケール感を広く描く。高品質なファンタジーアニメイラスト調、背景は精細に。\n\n別人化、顔つきや髪型の変更、キャラクターの特徴的な要素の欠落、衣装の変更、追加人物、余分な手足や指、崩れた手、文字・ロゴ・透かし、過度な露出、ホラー要素、強いぼかし、過剰な発光。",
+ "crystal": "【キャラクター差し替え欄】\n（ここにお好みのキャラクター設定を入れてください）\n例：○○歳の女性、○○色の髪、○○の瞳、特徴的な髪飾りなど\n※水晶の中の人物も、同じキャラクター本人です\n\nへそだしのミニドレス。外にいるキャラクターも、水晶の中で丸まっているキャラクターも、同じデザインの衣装で統一する。\n\n夜の幻想的なアトリエの室内。月明かりとランタンの柔らかな光、羽根ペンの木、インク色の水面、本棚とインク瓶のある創作空間。\n\nアトリエの中で、キャラクターは少し大きめの水晶を見つけた。その水晶の中に入っているのは、キャラクター本人。へそだしのミニスカートドレスで、膝を抱えるように小さく丸まっている。水晶は台座の上に置かれ、内側からほのかに光っている。\n外にいるキャラクターは、身を乗り出してその水晶をのぞき込み、驚きと好奇心の表情で観察している。\n\n縦長3:4。外のキャラクターと、水晶とその中の小さなキャラクターが一枚に収まる構図。高品質なファンタジーアニメイラスト調、背景は精細に。\n\n別人化、顔つきや髪型の変更、キャラクターの特徴的な要素の欠落、水晶の中の人物が別人になること、衣装の変更、追加人物、余分な手足や指、崩れた手、文字・ロゴ・透かし、ホラー要素、強いぼかし、過剰な発光。",
+ "snow": "【キャラクター差し替え欄】\n（ここにお好みのキャラクター設定を入れてください）\n例：○○歳の女性、○○色の髪、○○の瞳、特徴的な髪飾りなど\n\n肩と胸元が見えるオフショルダーのドレス。寒さに強いキャラクターが、雪の中でも凛と着こなす、エレガントな冬のドレス。ローズゴールドとアイボリーを基調に、ふわりと広がるスカート。\n\n雪の庭園。空からは雪がしとしとと降り、庭園の木々も花壇もすっかり雪化粧。庭園のテラスからは街並みが見渡せ、街も一面の雪景色。空はオーロラに輝いている。幻想的で静かな冬の夜の世界。\n\nキャラクターは庭園のテラスに立ち、降る雪とオーロラの空を見上げている。穏やかで夢見るような微笑み。雪の結晶が髪とドレスにそっと積もる。\n\n横長16:9のワイドショット。十分に引いたカメラで、テラスに立つキャラクターと雪の庭園、雪化粧の街並み、オーロラの空のスケール感を広く描く。高品質なファンタジーアニメイラスト調、背景は精細に。\n\n別人化、顔つきや髪型の変更、キャラクターの特徴的な要素の欠落、衣装の変更、追加人物、余分な手足や指、崩れた手、文字・ロゴ・透かし、過度な露出、ホラー要素、強いぼかし、過剰な発光。",
+ "tweed": "【キャラクター差し替え欄】\n（ここにお好みのキャラクター設定を入れてください）\n例：○○歳の女性、○○色の髪、○○の瞳、特徴的な髪飾りなど\n\nTWEED BERRY（ベリーレッド #8A1C2B、アイボリー #F8F3E8、ゴールド #D4AF37、ボルドー #5B1C24）\n・ジャケット：ベリーレッドのツイードショートジャケット。アイボリーのブレード縁取り、フロント下部にゴールドボタンのダブル配置、フラップ付き飾りポケット、袖口にゴールドボタン2つと内側から覗くブラウスのフリル。\n・ブローチ：胸元に白い花モチーフ、細いゴールドチェーンを二重に垂らす。\n・ブラウス：フリルカラーのアイボリーサテンブラウス、大きなサテンリボンのボウタイ。\n・スカート：ジャケットと同生地のツイードプリーツミニスカート。フロントのウエストにゴールドのダブルボタン（左右2つずつ）。\n・バッグ：アイボリーのキルティングミニバッグ。ゴールドチェーン＋レザーの持ち手、フロントに大きな深紅のリボンチャームとパール装飾。\n・ブーツ：ボルドーの本革ロングブーツ、履き口にベルト付き、ブロックヒール。\n\n冬の上品なショッピングストリート。ブティックのショーウィンドウ、石畳、クリスマスのリースとガーランド、柔らかな冬の午後の光。\n\nキャラクターはバッグを持って歩きながら、ショーウィンドウを楽しそうに眺めている。明るく上品な微笑み。\n\n縦長3:4、全身がフレーム内に収まる構図（ロングブーツまで）。高品質なファンタジーアニメイラスト調、背景は精細に。\n\n別人化、顔つきや髪型の変更、キャラクターの特徴的な要素の欠落、ジャケットとスカートの色・素材の不統一、追加人物、余分な手足や指、崩れた手、文字・ロゴ・透かし、ホラー要素、強いぼかし、過剰な発光。",
+ "spring": "【キャラクター差し替え欄】\n（ここにお好みのキャラクター設定を入れてください）\n例：○○歳の女性、○○色の髪、○○の瞳、特徴的な髪飾りなど\n※水面に映る人物も、同じキャラクター本人です\n\n臍だしのショート丈クロップドトップスに超ミニスカートの動きやすい恰好、その上に薄手の短い羽織ものを開けて羽織る。色はアイボリーとソフトコーラルを基調に。\n\n森林浴の空気に覆われた深い森。森の中に、流れのない静かな泉がある。その水は底が見えるほど透明に透き通り、水面は鏡のように静か。空は夜空で、星々がたくさん輝いている。森の周りでは星々の光が屈折して、きらきらと輝いて見える。幻想的で静かな夜の森。\n\nキャラクターは泉のほとりに立ったまま、足元の水面を見下ろしている。片手を胸元に当て、驚いて少し照れた表情。いたずら心のある泉の反射で、水面には紺色のエレガントなドレスを着た同じキャラクターが、逆さまの立ち姿ではっきりと映っている（顔と髪、特徴的な髪飾りは実際のキャラクターと同じ）。水面を挟んで、上下に向かい合う二人。\n\n縦長3:4。画面の上半分に立つキャラクター、下半分に鏡のような水面と逆さまに映るドレス姿のキャラクター。両方の全身が収まる構図。高品質なファンタジーアニメイラスト調、背景は精細に。\n\n別人化、顔つきや髪型の変更、キャラクターの特徴的な要素の欠落、実際の衣装変更、反射側を実際の衣装と同じにすること、腕や手が途中で隠れる・途切れる描き方、追加人物、余分な手足や指、崩れた手、文字・ロゴ・透かし、ホラー要素、強いぼかし、過剰な発光。"
+};
+for (const key of Object.keys(PROMPTS)) {
+  const el = document.getElementById("prompt-" + key);
+  if (el) el.textContent = PROMPTS[key];
+}
+document.querySelectorAll(".copy-btn").forEach(btn => {
+  btn.addEventListener("click", async () => {
+    const key = btn.dataset.key;
+    try {
+      await navigator.clipboard.writeText(PROMPTS[key]);
+    } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = PROMPTS[key];
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    const msg = document.getElementById("copied-" + key);
+    msg.classList.add("show");
+    setTimeout(() => msg.classList.remove("show"), 2000);
+  });
+});
+</script>
+</body>
+</html>
