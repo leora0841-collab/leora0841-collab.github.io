@@ -4,6 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>星屑プロンプト図書館｜#れおらプロンプト</title>
+<meta name="description" content="幻想イラストの生成プロンプト配布サイト。キャラクター差し替え欄にご自身の設定を入れるだけで使える幻想背景プロンプトを、Muse版・ChatGPT版の比較サンプル付きで公開しています。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="星屑プロンプト図書館">
+<meta property="og:title" content="星屑プロンプト図書館｜#れおらプロンプト">
+<meta property="og:description" content="幻想イラストの生成プロンプト配布サイト。キャラクター差し替え式の幻想背景プロンプトを、Muse版・ChatGPT版の比較サンプル付きで公開しています。">
+<meta property="og:url" content="https://leora0841-collab.github.io/">
+<meta property="og:image" content="https://leora0841-collab.github.io/images/ogp.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@leora_counter">
+<meta name="twitter:title" content="星屑プロンプト図書館｜#れおらプロンプト">
+<meta name="twitter:description" content="幻想イラストの生成プロンプト配布サイト。キャラクター差し替え式の幻想背景プロンプトを公開しています。">
+<meta name="twitter:image" content="https://leora0841-collab.github.io/images/ogp.webp">
 <style>
   :root{
     --navy:#0c0f24; --navy2:#141838; --ivory:#f7f1e5; --rose:#e8b4a0; --gold:#d9b36a; --coral:#f0a58e;
@@ -51,6 +63,20 @@
   .card-head{ display:flex; align-items:center; gap:10px; }
   .card-head .emoji{ font-size:24px; }
   .card-head h2{ font-size:20px; color:var(--rose); letter-spacing:.06em; font-weight:600;}
+  .new-badge{
+    font-size:11px; font-weight:700; letter-spacing:.12em; color:#23130a;
+    background:linear-gradient(135deg, var(--rose), var(--gold));
+    border-radius:999px; padding:3px 10px; margin-left:4px;
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  }
+  .card{ scroll-margin-top:20px; }
+  .card-link-row{ margin-top:10px; }
+  .link-btn{
+    background:none; border:1px solid rgba(217,179,106,.55); color:var(--gold);
+    border-radius:999px; padding:6px 16px; font-size:12.5px; letter-spacing:.05em;
+    cursor:pointer; font-family:inherit;
+  }
+  .link-btn:active{ transform:scale(.97); }
   .chips{ margin:10px 0 8px; display:flex; gap:8px; flex-wrap:wrap; }
   .chip{ font-size:12px; border:1px solid rgba(232,180,160,.6); color:var(--coral);
          border-radius:999px; padding:2px 10px; letter-spacing:.05em;}
@@ -103,102 +129,30 @@
 </header>
 <main>
 
-    <article class="card">
+    <article class="card" id="card-gothic">
       <div class="card-head">
-        <span class="emoji">🪶</span>
-        <h2>羽根ペンの星屑アトリエ</h2>
+        <span class="emoji">🌙</span>
+        <h2>黒灰と光屑の魔城展望台</h2> <span class="new-badge">NEW</span>
       </div>
-      <div class="chips"><span class="chip">16:9</span><span class="chip">レビュー 90/100</span><span class="chip">キャラクター差し替え式</span><span class="chip">公開 2026-11-23</span></div>
-      <p class="desc">ローズゴールドの羽根ペンの木々と、インク色の水面に広がる波紋。書かれかけの物語が舞う、創作のアトリエ。</p>
+      <div class="chips"><span class="chip">16:9</span><span class="chip">レビュー 93/100</span><span class="chip">キャラクター差し替え式</span><span class="chip">公開 2026-12-01</span></div>
+      <p class="desc">月も星もない夜、魔法の灰と光の粒子だけが光源になるゴシックな街と城。小悪魔コスの翼と尻尾を付けたキャラクターが展望台に立つ一枚。</p>
       <div class="compare">
-        <figure><img data-b64="images/atelier-claude.b64" alt="羽根ペンの星屑アトリエ Muse版"><figcaption>Muse版</figcaption></figure>
-        <figure><img data-b64="images/atelier-chatgpt.b64" alt="羽根ペンの星屑アトリエ ChatGPT版"><figcaption>ChatGPT版</figcaption></figure>
+        <figure><img data-b64="images/gothic.b64" alt="黒灰と光屑の魔城展望台 Muse版"><figcaption>Muse版</figcaption></figure>
+        <figure><img data-b64="images/gothic-chatgpt.b64" alt="黒灰と光屑の魔城展望台 ChatGPT版"><figcaption>ChatGPT版</figcaption></figure>
       </div>
-      <p class="compare-note">同じプロンプトから生まれた2つの表現。Muse版はインク色の水面と波紋、ChatGPT版は夕映えの温室が印象的です。</p>
+      <p class="compare-note">同じプロンプトから生まれた2つの表現。ChatGPT版は紫の薔薇と蔦に彩られた展望台と、層になった紫レースのドレスが印象的です。</p>
       <details>
         <summary>プロンプト全文を開く</summary>
-        <pre id="prompt-atelier"></pre>
+        <pre id="prompt-gothic"></pre>
       </details>
-      <button class="copy-btn" data-key="atelier">プロンプトをコピー</button>
-      <span class="copied" id="copied-atelier">コピーしました ✨</span>
+      <button class="copy-btn" data-key="gothic">プロンプトをコピー</button>
+      <span class="copied" id="copied-gothic">コピーしました ✨</span>
+      <div class="card-link-row">
+        <button class="link-btn" data-key="gothic">この作品へのリンクをコピー</button>
+        <span class="copied" id="linked-gothic">リンクをコピーしました ✨</span>
+      </div>
     </article>
-    <article class="card">
-      <div class="card-head">
-        <span class="emoji">💎</span>
-        <h2>虹色の天空ダイヤ城</h2>
-      </div>
-      <div class="chips"><span class="chip">16:9</span><span class="chip">レビュー 94/100</span><span class="chip">キャラクター差し替え式</span><span class="chip">公開 2026-11-25</span></div>
-      <p class="desc">ダイヤモンドのお城が虹色に輝く天空の世界。雲海と果てしない浮遊都市を見渡すテラスで。</p>
-      <div class="compare">
-        <figure><img data-b64="images/castle.b64" alt="虹色の天空ダイヤ城 Muse版"><figcaption>Muse版</figcaption></figure>
-        <figure><img data-b64="images/castle-chatgpt.b64" alt="虹色の天空ダイヤ城 ChatGPT版"><figcaption>ChatGPT版</figcaption></figure>
-      </div>
-      <p class="compare-note">同じプロンプトから生まれた2つの表現。ChatGPT版は薔薇に彩られたテラスと、浮遊島に立つ城の眺めが印象的です。</p>
-      <details>
-        <summary>プロンプト全文を開く</summary>
-        <pre id="prompt-castle"></pre>
-      </details>
-      <button class="copy-btn" data-key="castle">プロンプトをコピー</button>
-      <span class="copied" id="copied-castle">コピーしました ✨</span>
-    </article>
-    <article class="card">
-      <div class="card-head">
-        <span class="emoji">🔮</span>
-        <h2>水晶の夜アトリエ</h2>
-      </div>
-      <div class="chips"><span class="chip">3:4</span><span class="chip">レビュー 88/100</span><span class="chip">キャラクター差し替え式</span><span class="chip">公開 2026-11-26</span></div>
-      <p class="desc">夜のアトリエで見つけた水晶の中には、小さく丸まった自分自身。のぞき込む驚きと好奇心の一枚。</p>
-      <div class="compare">
-        <figure><img data-b64="images/crystal.b64" alt="水晶の夜アトリエ Muse版"><figcaption>Muse版</figcaption></figure>
-        <figure><img data-b64="images/crystal-chatgpt.b64" alt="水晶の夜アトリエ ChatGPT版"><figcaption>ChatGPT版</figcaption></figure>
-      </div>
-      <p class="compare-note">同じプロンプトから生まれた2つの表現。ChatGPT版は水晶に寄り添うクローズアップの構図です。</p>
-      <details>
-        <summary>プロンプト全文を開く</summary>
-        <pre id="prompt-crystal"></pre>
-      </details>
-      <button class="copy-btn" data-key="crystal">プロンプトをコピー</button>
-      <span class="copied" id="copied-crystal">コピーしました ✨</span>
-    </article>
-    <article class="card">
-      <div class="card-head">
-        <span class="emoji">❄️</span>
-        <h2>雪庭園とオーロラ</h2>
-      </div>
-      <div class="chips"><span class="chip">16:9</span><span class="chip">レビュー 94/100</span><span class="chip">キャラクター差し替え式</span><span class="chip">公開 2026-11-27</span></div>
-      <p class="desc">雪化粧の庭園テラスから見渡す雪の街並みと、緑とピンクに輝くオーロラの空。</p>
-      <div class="compare">
-        <figure><img data-b64="images/snow.b64" alt="雪庭園とオーロラ Muse版"><figcaption>Muse版</figcaption></figure>
-        <figure><img data-b64="images/snow-chatgpt.b64" alt="雪庭園とオーロラ ChatGPT版"><figcaption>ChatGPT版</figcaption></figure>
-      </div>
-      <p class="compare-note">同じプロンプトから生まれた2つの表現。ChatGPT版は背中越しにオーロラと雪の街を見渡す構図です。</p>
-      <details>
-        <summary>プロンプト全文を開く</summary>
-        <pre id="prompt-snow"></pre>
-      </details>
-      <button class="copy-btn" data-key="snow">プロンプトをコピー</button>
-      <span class="copied" id="copied-snow">コピーしました ✨</span>
-    </article>
-    <article class="card">
-      <div class="card-head">
-        <span class="emoji">🌌</span>
-        <h2>深き森の星泉</h2>
-      </div>
-      <div class="chips"><span class="chip">3:4</span><span class="chip">レビュー 93/100</span><span class="chip">キャラクター差し替え式</span><span class="chip">公開 2026-11-28</span></div>
-      <p class="desc">鏡のような泉に映るのは、紺色ドレスのもう一人の自分。反射の仕掛けが生きる、星降る深い森。</p>
-      <div class="compare">
-        <figure><img data-b64="images/spring.b64" alt="深き森の星泉 Muse版"><figcaption>Muse版</figcaption></figure>
-        <figure><img data-b64="images/spring-chatgpt.b64" alt="深き森の星泉 ChatGPT版"><figcaption>ChatGPT版</figcaption></figure>
-      </div>
-      <p class="compare-note">同じプロンプトから生まれた2つの表現。ChatGPT版も、水面に映る紺色ドレスの反射が大きく描かれています。</p>
-      <details>
-        <summary>プロンプト全文を開く</summary>
-        <pre id="prompt-spring"></pre>
-      </details>
-      <button class="copy-btn" data-key="spring">プロンプトをコピー</button>
-      <span class="copied" id="copied-spring">コピーしました ✨</span>
-    </article>
-    <article class="card">
+    <article class="card" id="card-christmas">
       <div class="card-head">
         <span class="emoji">🎄</span>
         <h2>鏡の中のクリスマス</h2>
@@ -216,25 +170,125 @@
       </details>
       <button class="copy-btn" data-key="christmas">プロンプトをコピー</button>
       <span class="copied" id="copied-christmas">コピーしました ✨</span>
+      <div class="card-link-row">
+        <button class="link-btn" data-key="christmas">この作品へのリンクをコピー</button>
+        <span class="copied" id="linked-christmas">リンクをコピーしました ✨</span>
+      </div>
     </article>
-    <article class="card">
+    <article class="card" id="card-spring">
       <div class="card-head">
-        <span class="emoji">🌙</span>
-        <h2>黒灰と光屑の魔城展望台</h2>
+        <span class="emoji">🌌</span>
+        <h2>深き森の星泉</h2>
       </div>
-      <div class="chips"><span class="chip">16:9</span><span class="chip">レビュー 93/100</span><span class="chip">キャラクター差し替え式</span><span class="chip">公開 2026-12-01</span></div>
-      <p class="desc">月も星もない夜、魔法の灰と光の粒子だけが光源になるゴシックな街と城。小悪魔コスの翼と尻尾を付けたキャラクターが展望台に立つ一枚。</p>
+      <div class="chips"><span class="chip">3:4</span><span class="chip">レビュー 93/100</span><span class="chip">キャラクター差し替え式</span><span class="chip">公開 2026-11-28</span></div>
+      <p class="desc">鏡のような泉に映るのは、紺色ドレスのもう一人の自分。反射の仕掛けが生きる、星降る深い森。</p>
       <div class="compare">
-        <figure><img data-b64="images/gothic.b64" alt="黒灰と光屑の魔城展望台 Muse版"><figcaption>Muse版</figcaption></figure>
-        <figure><img data-b64="images/gothic-chatgpt.b64" alt="黒灰と光屑の魔城展望台 ChatGPT版"><figcaption>ChatGPT版</figcaption></figure>
+        <figure><img data-b64="images/spring.b64" alt="深き森の星泉 Muse版"><figcaption>Muse版</figcaption></figure>
+        <figure><img data-b64="images/spring-chatgpt.b64" alt="深き森の星泉 ChatGPT版"><figcaption>ChatGPT版</figcaption></figure>
       </div>
-      <p class="compare-note">同じプロンプトから生まれた2つの表現。ChatGPT版は紫の薔薇と蔦に彩られた展望台と、層になった紫レースのドレスが印象的です。</p>
+      <p class="compare-note">同じプロンプトから生まれた2つの表現。ChatGPT版も、水面に映る紺色ドレスの反射が大きく描かれています。</p>
       <details>
         <summary>プロンプト全文を開く</summary>
-        <pre id="prompt-gothic"></pre>
+        <pre id="prompt-spring"></pre>
       </details>
-      <button class="copy-btn" data-key="gothic">プロンプトをコピー</button>
-      <span class="copied" id="copied-gothic">コピーしました ✨</span>
+      <button class="copy-btn" data-key="spring">プロンプトをコピー</button>
+      <span class="copied" id="copied-spring">コピーしました ✨</span>
+      <div class="card-link-row">
+        <button class="link-btn" data-key="spring">この作品へのリンクをコピー</button>
+        <span class="copied" id="linked-spring">リンクをコピーしました ✨</span>
+      </div>
+    </article>
+    <article class="card" id="card-snow">
+      <div class="card-head">
+        <span class="emoji">❄️</span>
+        <h2>雪庭園とオーロラ</h2>
+      </div>
+      <div class="chips"><span class="chip">16:9</span><span class="chip">レビュー 94/100</span><span class="chip">キャラクター差し替え式</span><span class="chip">公開 2026-11-27</span></div>
+      <p class="desc">雪化粧の庭園テラスから見渡す雪の街並みと、緑とピンクに輝くオーロラの空。</p>
+      <div class="compare">
+        <figure><img data-b64="images/snow.b64" alt="雪庭園とオーロラ Muse版"><figcaption>Muse版</figcaption></figure>
+        <figure><img data-b64="images/snow-chatgpt.b64" alt="雪庭園とオーロラ ChatGPT版"><figcaption>ChatGPT版</figcaption></figure>
+      </div>
+      <p class="compare-note">同じプロンプトから生まれた2つの表現。ChatGPT版は背中越しにオーロラと雪の街を見渡す構図です。</p>
+      <details>
+        <summary>プロンプト全文を開く</summary>
+        <pre id="prompt-snow"></pre>
+      </details>
+      <button class="copy-btn" data-key="snow">プロンプトをコピー</button>
+      <span class="copied" id="copied-snow">コピーしました ✨</span>
+      <div class="card-link-row">
+        <button class="link-btn" data-key="snow">この作品へのリンクをコピー</button>
+        <span class="copied" id="linked-snow">リンクをコピーしました ✨</span>
+      </div>
+    </article>
+    <article class="card" id="card-crystal">
+      <div class="card-head">
+        <span class="emoji">🔮</span>
+        <h2>水晶の夜アトリエ</h2>
+      </div>
+      <div class="chips"><span class="chip">3:4</span><span class="chip">レビュー 88/100</span><span class="chip">キャラクター差し替え式</span><span class="chip">公開 2026-11-26</span></div>
+      <p class="desc">夜のアトリエで見つけた水晶の中には、小さく丸まった自分自身。のぞき込む驚きと好奇心の一枚。</p>
+      <div class="compare">
+        <figure><img data-b64="images/crystal.b64" alt="水晶の夜アトリエ Muse版"><figcaption>Muse版</figcaption></figure>
+        <figure><img data-b64="images/crystal-chatgpt.b64" alt="水晶の夜アトリエ ChatGPT版"><figcaption>ChatGPT版</figcaption></figure>
+      </div>
+      <p class="compare-note">同じプロンプトから生まれた2つの表現。ChatGPT版は水晶に寄り添うクローズアップの構図です。</p>
+      <details>
+        <summary>プロンプト全文を開く</summary>
+        <pre id="prompt-crystal"></pre>
+      </details>
+      <button class="copy-btn" data-key="crystal">プロンプトをコピー</button>
+      <span class="copied" id="copied-crystal">コピーしました ✨</span>
+      <div class="card-link-row">
+        <button class="link-btn" data-key="crystal">この作品へのリンクをコピー</button>
+        <span class="copied" id="linked-crystal">リンクをコピーしました ✨</span>
+      </div>
+    </article>
+    <article class="card" id="card-castle">
+      <div class="card-head">
+        <span class="emoji">💎</span>
+        <h2>虹色の天空ダイヤ城</h2>
+      </div>
+      <div class="chips"><span class="chip">16:9</span><span class="chip">レビュー 94/100</span><span class="chip">キャラクター差し替え式</span><span class="chip">公開 2026-11-25</span></div>
+      <p class="desc">ダイヤモンドのお城が虹色に輝く天空の世界。雲海と果てしない浮遊都市を見渡すテラスで。</p>
+      <div class="compare">
+        <figure><img data-b64="images/castle.b64" alt="虹色の天空ダイヤ城 Muse版"><figcaption>Muse版</figcaption></figure>
+        <figure><img data-b64="images/castle-chatgpt.b64" alt="虹色の天空ダイヤ城 ChatGPT版"><figcaption>ChatGPT版</figcaption></figure>
+      </div>
+      <p class="compare-note">同じプロンプトから生まれた2つの表現。ChatGPT版は薔薇に彩られたテラスと、浮遊島に立つ城の眺めが印象的です。</p>
+      <details>
+        <summary>プロンプト全文を開く</summary>
+        <pre id="prompt-castle"></pre>
+      </details>
+      <button class="copy-btn" data-key="castle">プロンプトをコピー</button>
+      <span class="copied" id="copied-castle">コピーしました ✨</span>
+      <div class="card-link-row">
+        <button class="link-btn" data-key="castle">この作品へのリンクをコピー</button>
+        <span class="copied" id="linked-castle">リンクをコピーしました ✨</span>
+      </div>
+    </article>
+    <article class="card" id="card-atelier">
+      <div class="card-head">
+        <span class="emoji">🪶</span>
+        <h2>羽根ペンの星屑アトリエ</h2>
+      </div>
+      <div class="chips"><span class="chip">16:9</span><span class="chip">レビュー 90/100</span><span class="chip">キャラクター差し替え式</span><span class="chip">公開 2026-11-23</span></div>
+      <p class="desc">ローズゴールドの羽根ペンの木々と、インク色の水面に広がる波紋。書かれかけの物語が舞う、創作のアトリエ。</p>
+      <div class="compare">
+        <figure><img data-b64="images/atelier-claude.b64" alt="羽根ペンの星屑アトリエ Muse版"><figcaption>Muse版</figcaption></figure>
+        <figure><img data-b64="images/atelier-chatgpt.b64" alt="羽根ペンの星屑アトリエ ChatGPT版"><figcaption>ChatGPT版</figcaption></figure>
+      </div>
+      <p class="compare-note">同じプロンプトから生まれた2つの表現。Muse版はインク色の水面と波紋、ChatGPT版は夕映えの温室が印象的です。</p>
+      <details>
+        <summary>プロンプト全文を開く</summary>
+        <pre id="prompt-atelier"></pre>
+      </details>
+      <button class="copy-btn" data-key="atelier">プロンプトをコピー</button>
+      <span class="copied" id="copied-atelier">コピーしました ✨</span>
+      <div class="card-link-row">
+        <button class="link-btn" data-key="atelier">この作品へのリンクをコピー</button>
+        <span class="copied" id="linked-atelier">リンクをコピーしました ✨</span>
+      </div>
     </article>
 </main>
 <section class="history">
@@ -248,6 +302,7 @@
     <li><span class="h-date">2026-12-02</span>「黒灰と光屑の魔城展望台」を追加しました。</li>
     <li><span class="h-date">2026-12-02</span>ヘッダーとフッターに、作者のX／Blueskyアカウントへのリンクを追加しました。</li>
     <li><span class="h-date">2026-12-02</span>Blueskyのハッシュタグ「#れおらの幻想背景」を追記しました。</li>
+    <li><span class="h-date">2026-12-02</span>SNSシェア用のOGP設定、各カードへの直リンク（リンクコピー）、NEW表示と新着順の並び替えを追加しました。</li>
   </ul>
 </section>
 <footer>
@@ -287,6 +342,26 @@ document.querySelectorAll(".copy-btn").forEach(btn => {
       ta.remove();
     }
     const msg = document.getElementById("copied-" + key);
+    msg.classList.add("show");
+    setTimeout(() => msg.classList.remove("show"), 2000);
+  });
+});
+
+document.querySelectorAll(".link-btn").forEach(btn => {
+  btn.addEventListener("click", async () => {
+    const key = btn.dataset.key;
+    const url = location.origin + location.pathname + "#card-" + key;
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    const msg = document.getElementById("linked-" + key);
     msg.classList.add("show");
     setTimeout(() => msg.classList.remove("show"), 2000);
   });
