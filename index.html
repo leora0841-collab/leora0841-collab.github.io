@@ -27,6 +27,16 @@
   h1{ font-size:32px; letter-spacing:.12em; color:var(--rose); margin:10px 0 6px; font-weight:600;}
   header .tag{ color:var(--gold); letter-spacing:.2em; font-size:14px; }
   header p{ margin-top:16px; line-height:1.9; font-size:15px; color:#e9e2d2; }
+  .social-links{ margin-top:18px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .social-links a{
+    display:inline-block; text-decoration:none; color:var(--ivory);
+    border:1px solid rgba(217,179,106,.65); border-radius:999px; padding:8px 18px;
+    font-size:14px; letter-spacing:.05em; background:rgba(247,241,229,.05);
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  }
+  .social-links a:hover{ border-color:var(--rose); color:var(--rose); }
+  footer .social-links{ margin-top:10px; }
+  footer .social-links a{ font-size:12.5px; padding:5px 14px; }
   main{ max-width:760px; margin:0 auto; display:grid; gap:22px; }
   .card{
     background:rgba(247,241,229,.06);
@@ -78,6 +88,10 @@
   <div class="feather">🪶</div>
   <h1>星屑プロンプト図書館</h1>
   <div class="tag">#れおらプロンプト</div>
+  <div class="social-links">
+    <a href="https://x.com/leora_counter" target="_blank" rel="noopener noreferrer">X @leora_counter</a>
+    <a href="https://bsky.app/profile/leora0841.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky @leora0841.bsky.social</a>
+  </div>
   <p>幻想イラストの生成プロンプトを配布しています。<br>
   どのプロンプトも「キャラクター差し替え欄」にご自身のキャラクター設定を入れるだけで使えます。<br>
   衣装・背景・構図はそのままお使いください。</p>
@@ -227,11 +241,16 @@
     <li><span class="h-date">2026-12-02</span>全作品にChatGPT版の正式採用画像を追加し、比較展示を全作品へ広げました。</li>
     <li><span class="h-date">2026-12-02</span>「鏡の中のクリスマス」を追加しました。</li>
     <li><span class="h-date">2026-12-02</span>「黒灰と光屑の魔城展望台」を追加しました。</li>
+    <li><span class="h-date">2026-12-02</span>ヘッダーとフッターに、作者のX／Blueskyアカウントへのリンクを追加しました。</li>
   </ul>
 </section>
 <footer>
   星屑プロンプト図書館 ― 幻想背景プロンプト配布<br>
   #れおらプロンプト
+  <div class="social-links">
+    <a href="https://x.com/leora_counter" target="_blank" rel="noopener noreferrer">X @leora_counter</a>
+    <a href="https://bsky.app/profile/leora0841.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky @leora0841.bsky.social</a>
+  </div>
 </footer>
 <script>
 const PROMPTS = {
