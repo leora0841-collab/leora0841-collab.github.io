@@ -16,6 +16,7 @@
 <meta name="twitter:title" content="星屑プロンプト図書館｜#れおらプロンプト">
 <meta name="twitter:description" content="幻想イラストの生成プロンプト配布サイト。キャラクター差し替え式の幻想背景プロンプトを公開しています。">
 <meta name="twitter:image" content="https://leora0841-collab.github.io/images/ogp.webp">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
   :root{
     --navy:#0c0f24; --navy2:#141838; --ivory:#f7f1e5; --rose:#e8b4a0; --gold:#d9b36a; --coral:#f0a58e;
@@ -114,6 +115,15 @@
   .copy-btn:active{ transform:scale(.97); }
   .copied{ margin-left:10px; color:var(--gold); font-size:13.5px; opacity:0; transition:opacity .3s; }
   .copied.show{ opacity:1; }
+  .guide{
+    max-width:760px; margin:0 auto 36px;
+    background:rgba(247,241,229,.06); border:1px solid rgba(217,179,106,.45);
+    border-radius:14px; padding:20px 22px 14px;
+  }
+  .guide h2{ font-size:17px; color:var(--rose); letter-spacing:.08em; margin-bottom:10px; font-weight:600;}
+  .guide ol, .guide ul{ margin:0 0 10px 20px; }
+  .guide li{ font-size:13.5px; line-height:1.9; color:#efe8d8; }
+  .guide .guide-sub{ font-size:14px; color:var(--gold); letter-spacing:.06em; margin:12px 0 6px; }
   .history{ max-width:760px; margin:36px auto 0; border-top:1px solid rgba(217,179,106,.35); padding-top:22px; }
   .history h2{ font-size:17px; color:var(--rose); letter-spacing:.08em; margin-bottom:12px; font-weight:600;}
   .history ul{ list-style:none; }
@@ -136,6 +146,19 @@
   どのプロンプトも「キャラクター差し替え欄」にご自身のキャラクター設定を入れるだけで使えます。<br>
   衣装・背景・構図はそのままお使いください。</p>
 </header>
+<section class="guide">
+  <h2>使い方とお願い</h2>
+  <ol>
+    <li>使いたい作品の「プロンプトをコピー」を押して、全文をコピーします。</li>
+    <li>【キャラクター差し替え欄】に、ご自身のキャラクター設定を入れます。</li>
+    <li>衣装・背景・構図はそのままに、お使いの画像生成AIで生成してください。</li>
+  </ol>
+  <div class="guide-sub">お願い</div>
+  <ul>
+    <li>生成した作品を投稿するときは、#れおらプロンプト（Blueskyでは #れおらの幻想背景）を付けていただけると嬉しいです。</li>
+    <li>プロンプト全文の転載・再配布はご遠慮ください。ご紹介は、このサイトへのリンクでお願いします。</li>
+  </ul>
+</section>
 <main>
 
     <article class="card" id="card-moon">
@@ -406,6 +429,7 @@
     <li><span class="h-date">2026-12-04</span>「蒼薔薇と滝の水晶宮殿」を追加しました。</li>
     <li><span class="h-date">2026-12-05</span>「満月と双子の銀河」を追加しました。</li>
     <li><span class="h-date">2026-12-05</span>各カードにX／Blueskyのシェアボタン（本文入り）を追加しました。</li>
+    <li><span class="h-date">2026-12-06</span>「使い方とお願い」の案内とfaviconを追加しました。</li>
   </ul>
 </section>
 <footer>
