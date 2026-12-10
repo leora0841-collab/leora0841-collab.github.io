@@ -94,6 +94,34 @@
   .sample img{ width:100%; border-radius:10px; border:1px solid rgba(217,179,106,.35); display:block; }
   .compare{ margin-top:12px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   .compare.wide{ grid-template-columns:1fr; }
+  .compare img{ cursor:zoom-in; }
+  .slider-btn{
+    margin-top:10px; background:none; border:1px solid rgba(217,179,106,.55); color:var(--gold);
+    border-radius:999px; padding:6px 16px; font-size:12.5px; letter-spacing:.05em;
+    cursor:pointer; font-family:inherit;
+  }
+  .slider-btn:active{ transform:scale(.97); }
+  .zoom-hint{ margin-left:10px; font-size:12px; color:#bdb49c; }
+  .slider-wrap{ margin-top:10px; }
+  .cmp-slider{ position:relative; overflow:hidden; border-radius:10px; border:1px solid rgba(217,179,106,.35); }
+  .cmp-slider .cmp-base{ display:block; width:100%; }
+  .cmp-slider .cmp-top{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; cursor:zoom-in;
+    clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0);
+  }
+  .cmp-tag{
+    position:absolute; top:8px; font-size:11.5px; letter-spacing:.05em;
+    background:rgba(10,12,28,.68); color:var(--ivory); padding:2px 10px; border-radius:999px;
+  }
+  .tag-l{ left:8px; } .tag-r{ right:8px; }
+  .cmp-range{ width:100%; margin-top:8px; accent-color:#e8b4a0; }
+  #lightbox{
+    position:fixed; inset:0; z-index:60; background:rgba(8,10,24,.93);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:zoom-out;
+  }
+  #lightbox[hidden]{ display:none; }
+  #lightbox img{ max-width:94vw; max-height:86vh; border-radius:10px; }
+  #lightbox p{ color:#efe8d8; margin-top:12px; font-size:14px; letter-spacing:.05em; }
   .anniv-badge{
     font-size:11px; color:#1d1440; background:linear-gradient(90deg,#e8c97a,#d9b06a);
     border-radius:999px; padding:2px 10px; letter-spacing:.08em; vertical-align:middle; font-weight:700;
@@ -179,6 +207,17 @@
         <figure><img data-b64="images/galaxy.b64" alt="月面と幾千万の銀河 Muse版"><figcaption>Muse版</figcaption></figure>
         <figure><img data-b64="images/galaxy-chatgpt.b64" alt="月面と幾千万の銀河 ChatGPT版"><figcaption>ChatGPT版</figcaption></figure>
       </div>
+      <button class="slider-btn" data-key="galaxy">スライダーで比べる</button>
+      <span class="zoom-hint">画像を押すと拡大します</span>
+      <div class="slider-wrap" id="slider-galaxy" hidden>
+        <div class="cmp-slider">
+          <img class="cmp-base" data-b64="images/galaxy-chatgpt.b64" alt="月面と幾千万の銀河 ChatGPT版">
+          <img class="cmp-top" data-b64="images/galaxy.b64" alt="月面と幾千万の銀河 Muse版">
+          <span class="cmp-tag tag-l">Muse版</span>
+          <span class="cmp-tag tag-r">ChatGPT版</span>
+        </div>
+        <input type="range" class="cmp-range" min="0" max="100" value="50" aria-label="月面と幾千万の銀河の比較スライダー">
+      </div>
       <p class="compare-note">同じプロンプトから生まれた2つの表現。Muse版は入り組む銀河とドレスから広がる星屑のトレーン、ChatGPT版は大きく渦巻く銀河と、明るい月面に光るドレスの裾が印象的です。どちらも超ワイド7:3で、人物と宇宙のスケール差が見どころです。</p>
       <details>
         <summary>プロンプト全文を開く</summary>
@@ -206,6 +245,17 @@
       <div class="compare">
         <figure><img data-b64="images/moon.b64" alt="満月と双子の銀河 Muse版"><figcaption>Muse版</figcaption></figure>
         <figure><img data-b64="images/moon-chatgpt.b64" alt="満月と双子の銀河 ChatGPT版"><figcaption>ChatGPT版</figcaption></figure>
+      </div>
+      <button class="slider-btn" data-key="moon">スライダーで比べる</button>
+      <span class="zoom-hint">画像を押すと拡大します</span>
+      <div class="slider-wrap" id="slider-moon" hidden>
+        <div class="cmp-slider">
+          <img class="cmp-base" data-b64="images/moon-chatgpt.b64" alt="満月と双子の銀河 ChatGPT版">
+          <img class="cmp-top" data-b64="images/moon.b64" alt="満月と双子の銀河 Muse版">
+          <span class="cmp-tag tag-l">Muse版</span>
+          <span class="cmp-tag tag-r">ChatGPT版</span>
+        </div>
+        <input type="range" class="cmp-range" min="0" max="100" value="50" aria-label="満月と双子の銀河の比較スライダー">
       </div>
       <p class="compare-note">同じプロンプトから生まれた2つの表現。ChatGPT版は左右の瞳に描かれた異なる銀河の繊細な輝きと、満月の光に透ける髪の描写が印象的です。</p>
       <details>
@@ -235,6 +285,17 @@
         <figure><img data-b64="images/azure.b64" alt="蒼薔薇と滝の水晶宮殿 Muse版"><figcaption>Muse版</figcaption></figure>
         <figure><img data-b64="images/azure-chatgpt.b64" alt="蒼薔薇と滝の水晶宮殿 ChatGPT版"><figcaption>ChatGPT版</figcaption></figure>
       </div>
+      <button class="slider-btn" data-key="azure">スライダーで比べる</button>
+      <span class="zoom-hint">画像を押すと拡大します</span>
+      <div class="slider-wrap" id="slider-azure" hidden>
+        <div class="cmp-slider">
+          <img class="cmp-base" data-b64="images/azure-chatgpt.b64" alt="蒼薔薇と滝の水晶宮殿 ChatGPT版">
+          <img class="cmp-top" data-b64="images/azure.b64" alt="蒼薔薇と滝の水晶宮殿 Muse版">
+          <span class="cmp-tag tag-l">Muse版</span>
+          <span class="cmp-tag tag-r">ChatGPT版</span>
+        </div>
+        <input type="range" class="cmp-range" min="0" max="100" value="50" aria-label="蒼薔薇と滝の水晶宮殿の比較スライダー">
+      </div>
       <p class="compare-note">同じプロンプトから生まれた2つの表現。ChatGPT版は金の装飾と長く流れる透ける布が軽やかなドレスと、丘の上のドーム型神殿を望む滝の宮殿が印象的です。</p>
       <details>
         <summary>プロンプト全文を開く</summary>
@@ -262,6 +323,17 @@
       <div class="compare">
         <figure><img data-b64="images/gothic.b64" alt="黒灰と光屑の魔城展望台 Muse版"><figcaption>Muse版</figcaption></figure>
         <figure><img data-b64="images/gothic-chatgpt.b64" alt="黒灰と光屑の魔城展望台 ChatGPT版"><figcaption>ChatGPT版</figcaption></figure>
+      </div>
+      <button class="slider-btn" data-key="gothic">スライダーで比べる</button>
+      <span class="zoom-hint">画像を押すと拡大します</span>
+      <div class="slider-wrap" id="slider-gothic" hidden>
+        <div class="cmp-slider">
+          <img class="cmp-base" data-b64="images/gothic-chatgpt.b64" alt="黒灰と光屑の魔城展望台 ChatGPT版">
+          <img class="cmp-top" data-b64="images/gothic.b64" alt="黒灰と光屑の魔城展望台 Muse版">
+          <span class="cmp-tag tag-l">Muse版</span>
+          <span class="cmp-tag tag-r">ChatGPT版</span>
+        </div>
+        <input type="range" class="cmp-range" min="0" max="100" value="50" aria-label="黒灰と光屑の魔城展望台の比較スライダー">
       </div>
       <p class="compare-note">同じプロンプトから生まれた2つの表現。ChatGPT版は紫の薔薇と蔦に彩られた展望台と、層になった紫レースのドレスが印象的です。</p>
       <details>
@@ -291,6 +363,17 @@
         <figure><img data-b64="images/christmas.b64" alt="鏡の中のクリスマス Muse版"><figcaption>Muse版</figcaption></figure>
         <figure><img data-b64="images/christmas-chatgpt.b64" alt="鏡の中のクリスマス ChatGPT版"><figcaption>ChatGPT版</figcaption></figure>
       </div>
+      <button class="slider-btn" data-key="christmas">スライダーで比べる</button>
+      <span class="zoom-hint">画像を押すと拡大します</span>
+      <div class="slider-wrap" id="slider-christmas" hidden>
+        <div class="cmp-slider">
+          <img class="cmp-base" data-b64="images/christmas-chatgpt.b64" alt="鏡の中のクリスマス ChatGPT版">
+          <img class="cmp-top" data-b64="images/christmas.b64" alt="鏡の中のクリスマス Muse版">
+          <span class="cmp-tag tag-l">Muse版</span>
+          <span class="cmp-tag tag-r">ChatGPT版</span>
+        </div>
+        <input type="range" class="cmp-range" min="0" max="100" value="50" aria-label="鏡の中のクリスマスの比較スライダー">
+      </div>
       <p class="compare-note">同じプロンプトから生まれた2つの表現。ChatGPT版（正式代表版 v1.2）は、薔薇と鈴で飾られた黄金の楕円鏡と、鏡の中の時計塔が印象的です。</p>
       <details>
         <summary>プロンプト全文を開く</summary>
@@ -318,6 +401,17 @@
       <div class="compare">
         <figure><img data-b64="images/spring.b64" alt="深き森の星泉 Muse版"><figcaption>Muse版</figcaption></figure>
         <figure><img data-b64="images/spring-chatgpt.b64" alt="深き森の星泉 ChatGPT版"><figcaption>ChatGPT版</figcaption></figure>
+      </div>
+      <button class="slider-btn" data-key="spring">スライダーで比べる</button>
+      <span class="zoom-hint">画像を押すと拡大します</span>
+      <div class="slider-wrap" id="slider-spring" hidden>
+        <div class="cmp-slider">
+          <img class="cmp-base" data-b64="images/spring-chatgpt.b64" alt="深き森の星泉 ChatGPT版">
+          <img class="cmp-top" data-b64="images/spring.b64" alt="深き森の星泉 Muse版">
+          <span class="cmp-tag tag-l">Muse版</span>
+          <span class="cmp-tag tag-r">ChatGPT版</span>
+        </div>
+        <input type="range" class="cmp-range" min="0" max="100" value="50" aria-label="深き森の星泉の比較スライダー">
       </div>
       <p class="compare-note">同じプロンプトから生まれた2つの表現。ChatGPT版も、水面に映る紺色ドレスの反射が大きく描かれています。</p>
       <details>
@@ -347,6 +441,17 @@
         <figure><img data-b64="images/snow.b64" alt="雪庭園とオーロラ Muse版"><figcaption>Muse版</figcaption></figure>
         <figure><img data-b64="images/snow-chatgpt.b64" alt="雪庭園とオーロラ ChatGPT版"><figcaption>ChatGPT版</figcaption></figure>
       </div>
+      <button class="slider-btn" data-key="snow">スライダーで比べる</button>
+      <span class="zoom-hint">画像を押すと拡大します</span>
+      <div class="slider-wrap" id="slider-snow" hidden>
+        <div class="cmp-slider">
+          <img class="cmp-base" data-b64="images/snow-chatgpt.b64" alt="雪庭園とオーロラ ChatGPT版">
+          <img class="cmp-top" data-b64="images/snow.b64" alt="雪庭園とオーロラ Muse版">
+          <span class="cmp-tag tag-l">Muse版</span>
+          <span class="cmp-tag tag-r">ChatGPT版</span>
+        </div>
+        <input type="range" class="cmp-range" min="0" max="100" value="50" aria-label="雪庭園とオーロラの比較スライダー">
+      </div>
       <p class="compare-note">同じプロンプトから生まれた2つの表現。ChatGPT版は背中越しにオーロラと雪の街を見渡す構図です。</p>
       <details>
         <summary>プロンプト全文を開く</summary>
@@ -374,6 +479,17 @@
       <div class="compare">
         <figure><img data-b64="images/crystal.b64" alt="水晶の夜アトリエ Muse版"><figcaption>Muse版</figcaption></figure>
         <figure><img data-b64="images/crystal-chatgpt.b64" alt="水晶の夜アトリエ ChatGPT版"><figcaption>ChatGPT版</figcaption></figure>
+      </div>
+      <button class="slider-btn" data-key="crystal">スライダーで比べる</button>
+      <span class="zoom-hint">画像を押すと拡大します</span>
+      <div class="slider-wrap" id="slider-crystal" hidden>
+        <div class="cmp-slider">
+          <img class="cmp-base" data-b64="images/crystal-chatgpt.b64" alt="水晶の夜アトリエ ChatGPT版">
+          <img class="cmp-top" data-b64="images/crystal.b64" alt="水晶の夜アトリエ Muse版">
+          <span class="cmp-tag tag-l">Muse版</span>
+          <span class="cmp-tag tag-r">ChatGPT版</span>
+        </div>
+        <input type="range" class="cmp-range" min="0" max="100" value="50" aria-label="水晶の夜アトリエの比較スライダー">
       </div>
       <p class="compare-note">同じプロンプトから生まれた2つの表現。ChatGPT版は水晶に寄り添うクローズアップの構図です。</p>
       <details>
@@ -403,6 +519,17 @@
         <figure><img data-b64="images/castle.b64" alt="虹色の天空ダイヤ城 Muse版"><figcaption>Muse版</figcaption></figure>
         <figure><img data-b64="images/castle-chatgpt.b64" alt="虹色の天空ダイヤ城 ChatGPT版"><figcaption>ChatGPT版</figcaption></figure>
       </div>
+      <button class="slider-btn" data-key="castle">スライダーで比べる</button>
+      <span class="zoom-hint">画像を押すと拡大します</span>
+      <div class="slider-wrap" id="slider-castle" hidden>
+        <div class="cmp-slider">
+          <img class="cmp-base" data-b64="images/castle-chatgpt.b64" alt="虹色の天空ダイヤ城 ChatGPT版">
+          <img class="cmp-top" data-b64="images/castle.b64" alt="虹色の天空ダイヤ城 Muse版">
+          <span class="cmp-tag tag-l">Muse版</span>
+          <span class="cmp-tag tag-r">ChatGPT版</span>
+        </div>
+        <input type="range" class="cmp-range" min="0" max="100" value="50" aria-label="虹色の天空ダイヤ城の比較スライダー">
+      </div>
       <p class="compare-note">同じプロンプトから生まれた2つの表現。ChatGPT版は薔薇に彩られたテラスと、浮遊島に立つ城の眺めが印象的です。</p>
       <details>
         <summary>プロンプト全文を開く</summary>
@@ -430,6 +557,17 @@
       <div class="compare">
         <figure><img data-b64="images/atelier-claude.b64" alt="羽根ペンの星屑アトリエ Muse版"><figcaption>Muse版</figcaption></figure>
         <figure><img data-b64="images/atelier-chatgpt.b64" alt="羽根ペンの星屑アトリエ ChatGPT版"><figcaption>ChatGPT版</figcaption></figure>
+      </div>
+      <button class="slider-btn" data-key="atelier">スライダーで比べる</button>
+      <span class="zoom-hint">画像を押すと拡大します</span>
+      <div class="slider-wrap" id="slider-atelier" hidden>
+        <div class="cmp-slider">
+          <img class="cmp-base" data-b64="images/atelier-chatgpt.b64" alt="羽根ペンの星屑アトリエ ChatGPT版">
+          <img class="cmp-top" data-b64="images/atelier-claude.b64" alt="羽根ペンの星屑アトリエ Muse版">
+          <span class="cmp-tag tag-l">Muse版</span>
+          <span class="cmp-tag tag-r">ChatGPT版</span>
+        </div>
+        <input type="range" class="cmp-range" min="0" max="100" value="50" aria-label="羽根ペンの星屑アトリエの比較スライダー">
       </div>
       <p class="compare-note">同じプロンプトから生まれた2つの表現。Muse版はインク色の水面と波紋、ChatGPT版は夕映えの温室が印象的です。</p>
       <details>
@@ -466,6 +604,7 @@
     <li><span class="h-date">2026-12-09</span>第10作品「月面と幾千万の銀河」を追加しました。幻想世界10作品到達記念。</li>
     <li><span class="h-date">2026-12-05</span>各カードにX／Blueskyのシェアボタン（本文入り）を追加しました。</li>
     <li><span class="h-date">2026-12-06</span>「使い方とお願い」の案内とfaviconを追加しました。</li>
+    <li><span class="h-date">2026-12-10</span>作例画像の拡大表示と比較スライダーを追加しました。</li>
   </ul>
 </section>
 <footer>
@@ -477,6 +616,7 @@
   </div>
   <div class="bsky-tag">Bluesky： <a href="https://bsky.app/search?q=%23%E3%82%8C%E3%81%8A%E3%82%89%E3%81%AE%E5%B9%BB%E6%83%B3%E8%83%8C%E6%99%AF" target="_blank" rel="noopener noreferrer">#れおらの幻想背景</a></div>
 </footer>
+<div id="lightbox" hidden><img alt=""><p></p></div>
 <script>
 const PROMPTS = {
  "atelier": "【キャラクター差し替え欄】\n（ここにお好みのキャラクター設定を入れてください）\n例：○○歳の女性、○○色の髪、○○の瞳、特徴的な髪飾りなど\n\n表情は知的で明るく、新しい物語を思いついたような穏やかな微笑み。\n\n衣装：「星屑アトリエの創作ドレス」。アイボリーのドレスを基調に、裾と袖口にローズゴールドの羽根ペン刺繍。ウエストにソフトコーラルのサッシュリボン、生成りのエプロン風オーバースカート。胸元に小さなインク瓶モチーフのブローチ、ごく淡い金のラメを散らす。\n\n背景：「羽根ペンの星屑アトリエ」。巨大な羽根ペンが木々のように立つ工房庭園。地面は星屑を溶かしたような淡いインク色の水面で、ローズゴールドの光が波紋になって広がる。書かれかけの物語の原稿ページが花びらのように舞い、工房の入口には薔薇のアーチ。空にはインクの雫のような星。ローズゴールド、アイボリー、ソフトコーラルを基調とした幻想的な世界。\n\n構図：横長16:9のワイドショット。人物は中央やや寄りに全身〜膝上で配置し、羽根ペンの木々と水面の波紋、薔薇のアーチが広がる構図。高品質なファンタジーアニメイラスト調、背景は適度に精細。\n\nAVOID：別人化、顔つきや髪型の変更、識別要素の欠落、衣装の変更、追加人物、余分な手足や指、崩れた手、文字・ロゴ・透かし、過度な露出、ホラー要素、強いぼかし、過剰な発光。",
@@ -533,15 +673,57 @@ document.querySelectorAll(".link-btn").forEach(btn => {
   });
 });
 
+const b64cache = {};
 document.querySelectorAll("img[data-b64]").forEach(async (img) => {
   try {
-    const res = await fetch(img.dataset.b64);
-    const b64 = (await res.text()).trim();
-    const bin = atob(b64);
-    const bytes = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    img.src = URL.createObjectURL(new Blob([bytes], { type: "image/webp" }));
+    const path = img.dataset.b64;
+    if (!b64cache[path]) {
+      b64cache[path] = (async () => {
+        const res = await fetch(path);
+        const b64 = (await res.text()).trim();
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return URL.createObjectURL(new Blob([bytes], { type: "image/webp" }));
+      })();
+    }
+    if (img.classList.contains("cmp-base")) {
+      img.addEventListener("load", () => {
+        const box = img.closest(".cmp-slider");
+        if (box && img.naturalWidth) box.style.aspectRatio = img.naturalWidth + " / " + img.naturalHeight;
+      }, { once: true });
+    }
+    img.src = await b64cache[path];
   } catch (e) { /* leave alt text */ }
+});
+
+document.querySelectorAll(".slider-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const wrap = document.getElementById("slider-" + btn.dataset.key);
+    const open = wrap.hidden;
+    wrap.hidden = !open;
+    btn.textContent = open ? "スライダーを閉じる" : "スライダーで比べる";
+  });
+});
+document.querySelectorAll(".cmp-range").forEach(r => {
+  r.addEventListener("input", () => {
+    r.closest(".slider-wrap").querySelector(".cmp-slider").style.setProperty("--pos", r.value + "%");
+  });
+});
+const lb = document.getElementById("lightbox");
+const lbImg = lb.querySelector("img");
+const lbCap = lb.querySelector("p");
+document.querySelectorAll(".compare img, .cmp-slider img").forEach(img => {
+  img.addEventListener("click", () => {
+    if (!img.src) return;
+    lbImg.src = img.src;
+    lbCap.textContent = img.alt;
+    lb.hidden = false;
+  });
+});
+lb.addEventListener("click", () => { lb.hidden = true; lbImg.src = ""; });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { lb.hidden = true; lbImg.src = ""; }
 });
 </script>
 </body>
