@@ -212,7 +212,7 @@
   <div class="season-note">🎄 冬の装い ― クリスマス限定デザイン（12月25日まで）</div><div class="aurora-bar"></div>
 </header>
 <section class="cover">
-  <a href="#card-galaxy"><img data-b64="images/galaxy.b64" alt="月面と幾千万の銀河"></a>
+  <a href="#card-galaxy"><img data-b64="images/galaxy.b64" data-priority="1" alt="月面と幾千万の銀河"></a>
   <div class="cover-cap"><span class="cover-label">今月の表紙</span><span class="cover-title">月面と幾千万の銀河</span></div>
 </section>
 <nav class="toc">
@@ -644,6 +644,7 @@
     <li><span class="h-date">2026-12-06</span>「使い方とお願い」の案内とfaviconを追加しました。</li>
     <li><span class="h-date">2026-12-10</span>作例画像の拡大表示と比較スライダーを追加しました。</li>
     <li><span class="h-date">2026-12-10</span>冬の季節デザインに模様替えしました（表紙と目次を追加。クリスマス限定の装いは12月25日まで）。</li>
+    <li><span class="h-date">2026-12-10</span>画像の読み込みを最適化しました（表紙を優先し、その他の画像は画面に近づいてから読み込みます）。</li>
   </ul>
 </section>
 <footer>
@@ -713,27 +714,45 @@ document.querySelectorAll(".link-btn").forEach(btn => {
 });
 
 const b64cache = {};
-document.querySelectorAll("img[data-b64]").forEach(async (img) => {
+function fetchB64(path) {
+  if (!b64cache[path]) {
+    b64cache[path] = (async () => {
+      const res = await fetch(path);
+      const b64 = (await res.text()).trim();
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return URL.createObjectURL(new Blob([bytes], { type: "image/webp" }));
+    })();
+  }
+  return b64cache[path];
+}
+async function loadImg(img) {
   try {
-    const path = img.dataset.b64;
-    if (!b64cache[path]) {
-      b64cache[path] = (async () => {
-        const res = await fetch(path);
-        const b64 = (await res.text()).trim();
-        const bin = atob(b64);
-        const bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        return URL.createObjectURL(new Blob([bytes], { type: "image/webp" }));
-      })();
-    }
-    if (img.classList.contains("cmp-base")) {
+    if (img.classList.contains("cmp-base") && !img.dataset.ratioBound) {
+      img.dataset.ratioBound = "1";
       img.addEventListener("load", () => {
         const box = img.closest(".cmp-slider");
         if (box && img.naturalWidth) box.style.aspectRatio = img.naturalWidth + " / " + img.naturalHeight;
       }, { once: true });
     }
-    img.src = await b64cache[path];
+    img.src = await fetchB64(img.dataset.b64);
   } catch (e) { /* leave alt text */ }
+}
+const priorityImgs = document.querySelectorAll("img[data-b64][data-priority]");
+const coverReady = Promise.all([...priorityImgs].map(loadImg));
+const lazyIO = ("IntersectionObserver" in window) ? new IntersectionObserver(async (entries) => {
+  for (const en of entries) {
+    if (en.isIntersecting) {
+      lazyIO.unobserve(en.target);
+      await coverReady;
+      loadImg(en.target);
+    }
+  }
+}, { rootMargin: "600px" }) : null;
+document.querySelectorAll("img[data-b64]").forEach(img => {
+  if (img.dataset.priority) return;
+  if (lazyIO) lazyIO.observe(img); else loadImg(img);
 });
 
 document.querySelectorAll(".slider-btn").forEach(btn => {
