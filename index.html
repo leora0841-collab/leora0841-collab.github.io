@@ -186,6 +186,16 @@
   .toc a{ color:#efe8d8; text-decoration:none; }
   .toc a:hover{ color:var(--rose); }
   .toc-meta{ color:var(--gold); font-size:12px; margin-left:6px; }
+  .filter-bar{ display:flex; gap:8px; flex-wrap:wrap; margin:2px 0 12px; }
+  .filter-btn{
+    font:inherit; font-size:13px; letter-spacing:.05em; cursor:pointer;
+    color:#efe8d8; background:rgba(247,241,229,.08);
+    border:1px solid rgba(217,179,106,.55); border-radius:999px; padding:5px 14px;
+  }
+  .filter-btn:hover{ border-color:var(--rose); color:var(--rose); }
+  .filter-btn.is-active{
+    background:linear-gradient(90deg,#e8c97a,#d9b06a); color:#1d1440; border-color:transparent; font-weight:600;
+  }
   .aurora-bar{ height:4px; margin:18px auto 0; max-width:760px; border-radius:2px;
     background:linear-gradient(90deg,#57e6c9,#7aa8ff,#c792ff,#57e6c9); }
   .season-note{ margin-top:12px; font-size:13px; color:#bfe9dc; letter-spacing:.06em; }
@@ -213,7 +223,12 @@
 </header>
 <nav class="toc">
   <h2>目次</h2>
-  <ol><li><a href="#card-concert">🎵 電子音の星屑コンサートホール</a> <span class="toc-meta">16:9</span></li><li><a href="#card-dawn">🕊️ 暁光の解放庭園</a> <span class="toc-meta">16:9</span></li><li><a href="#card-galaxy">🌌 月面と幾千万の銀河</a> <span class="toc-meta">7:3</span></li><li><a href="#card-moon">🌕 満月と双子の銀河</a> <span class="toc-meta">4:5</span></li><li><a href="#card-azure">💧 蒼薔薇と滝の水晶宮殿</a> <span class="toc-meta">4:5</span></li><li><a href="#card-gothic">🌙 黒灰と光屑の魔城展望台</a> <span class="toc-meta">16:9</span></li><li><a href="#card-christmas">🎄 鏡の中のクリスマス</a> <span class="toc-meta">16:9</span></li><li><a href="#card-spring">🌌 深き森の星泉</a> <span class="toc-meta">3:4</span></li><li><a href="#card-snow">❄️ 雪庭園とオーロラ</a> <span class="toc-meta">16:9</span></li><li><a href="#card-crystal">🔮 水晶の夜アトリエ</a> <span class="toc-meta">3:4</span></li><li><a href="#card-castle">💎 虹色の天空ダイヤ城</a> <span class="toc-meta">16:9</span></li><li><a href="#card-atelier">🪶 羽根ペンの星屑アトリエ</a> <span class="toc-meta">16:9</span></li></ol>
+  <div class="filter-bar" role="group" aria-label="作品の絞り込み">
+    <button type="button" class="filter-btn is-active" data-filter="all">すべて（12）</button>
+    <button type="button" class="filter-btn" data-filter="landscape">横長（8）</button>
+    <button type="button" class="filter-btn" data-filter="portrait">縦長（4）</button>
+  </div>
+  <ol><li data-orient="landscape"><a href="#card-concert">🎵 電子音の星屑コンサートホール</a> <span class="toc-meta">16:9</span></li><li data-orient="landscape"><a href="#card-dawn">🕊️ 暁光の解放庭園</a> <span class="toc-meta">16:9</span></li><li data-orient="landscape"><a href="#card-galaxy">🌌 月面と幾千万の銀河</a> <span class="toc-meta">7:3</span></li><li data-orient="portrait"><a href="#card-moon">🌕 満月と双子の銀河</a> <span class="toc-meta">4:5</span></li><li data-orient="portrait"><a href="#card-azure">💧 蒼薔薇と滝の水晶宮殿</a> <span class="toc-meta">4:5</span></li><li data-orient="landscape"><a href="#card-gothic">🌙 黒灰と光屑の魔城展望台</a> <span class="toc-meta">16:9</span></li><li data-orient="landscape"><a href="#card-christmas">🎄 鏡の中のクリスマス</a> <span class="toc-meta">16:9</span></li><li data-orient="portrait"><a href="#card-spring">🌌 深き森の星泉</a> <span class="toc-meta">3:4</span></li><li data-orient="landscape"><a href="#card-snow">❄️ 雪庭園とオーロラ</a> <span class="toc-meta">16:9</span></li><li data-orient="portrait"><a href="#card-crystal">🔮 水晶の夜アトリエ</a> <span class="toc-meta">3:4</span></li><li data-orient="landscape"><a href="#card-castle">💎 虹色の天空ダイヤ城</a> <span class="toc-meta">16:9</span></li><li data-orient="landscape"><a href="#card-atelier">🪶 羽根ペンの星屑アトリエ</a> <span class="toc-meta">16:9</span></li></ol>
 </nav>
 <section class="guide">
   <h2>使い方とお願い</h2>
@@ -233,7 +248,7 @@
 </section>
 <main>
 
-    <article class="card" id="card-concert">
+    <article class="card" id="card-concert" data-orient="landscape">
       <div class="card-head">
         <span class="emoji">🎵</span>
         <h2>電子音の星屑コンサートホール</h2> <span class="new-badge">NEW</span>
@@ -272,7 +287,7 @@
         <a class="share-btn" href="https://bsky.app/intent/compose?text=%E5%B9%BB%E6%83%B3%E8%83%8C%E6%99%AF%E3%80%8C%E9%9B%BB%E5%AD%90%E9%9F%B3%E3%81%AE%E6%98%9F%E5%B1%91%E3%82%B3%E3%83%B3%E3%82%B5%E3%83%BC%E3%83%88%E3%83%9B%E3%83%BC%E3%83%AB%E3%80%8D%E3%81%AE%E7%94%9F%E6%88%90%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%82%92%E9%85%8D%E5%B8%83%E4%B8%AD%E3%81%A7%E3%81%99%E3%80%82%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E3%83%BB%E8%A1%A3%E8%A3%85%E5%B7%AE%E3%81%97%E6%9B%BF%E3%81%88%E5%BC%8F%E3%81%A7%E4%BD%BF%E3%81%88%E3%81%BE%E3%81%99%E3%80%82%20https%3A//leora0841-collab.github.io/%23card-concert%20%23%E3%82%8C%E3%81%8A%E3%82%89%E3%81%AE%E5%B9%BB%E6%83%B3%E8%83%8C%E6%99%AF" target="_blank" rel="noopener noreferrer">Blueskyでポスト</a>
       </div>
     </article>
-    <article class="card" id="card-dawn">
+    <article class="card" id="card-dawn" data-orient="landscape">
       <div class="card-head">
         <span class="emoji">🕊️</span>
         <h2>暁光の解放庭園</h2>
@@ -311,7 +326,7 @@
         <a class="share-btn" href="https://bsky.app/intent/compose?text=%E5%B9%BB%E6%83%B3%E8%83%8C%E6%99%AF%E3%80%8C%E6%9A%81%E5%85%89%E3%81%AE%E8%A7%A3%E6%94%BE%E5%BA%AD%E5%9C%92%E3%80%8D%E3%81%AE%E7%94%9F%E6%88%90%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%82%92%E9%85%8D%E5%B8%83%E4%B8%AD%E3%81%A7%E3%81%99%E3%80%82%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E3%83%BB%E8%A1%A3%E8%A3%85%E5%B7%AE%E3%81%97%E6%9B%BF%E3%81%88%E5%BC%8F%E3%81%A7%E4%BD%BF%E3%81%88%E3%81%BE%E3%81%99%E3%80%82%20https%3A//leora0841-collab.github.io/%23card-dawn%20%23%E3%82%8C%E3%81%8A%E3%82%89%E3%81%AE%E5%B9%BB%E6%83%B3%E8%83%8C%E6%99%AF" target="_blank" rel="noopener noreferrer">Blueskyでポスト</a>
       </div>
     </article>
-    <article class="card" id="card-galaxy">
+    <article class="card" id="card-galaxy" data-orient="landscape">
       <div class="card-head">
         <span class="emoji">🌌</span>
         <h2>月面と幾千万の銀河</h2> <span class="anniv-badge">第10作品記念</span>
@@ -350,7 +365,7 @@
         <a class="share-btn" href="https://bsky.app/intent/compose?text=%E5%B9%BB%E6%83%B3%E8%83%8C%E6%99%AF%E3%80%8C%E6%9C%88%E9%9D%A2%E3%81%A8%E5%B9%BE%E5%8D%83%E4%B8%87%E3%81%AE%E9%8A%80%E6%B2%B3%E3%80%8D%E3%81%AE%E7%94%9F%E6%88%90%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%82%92%E9%85%8D%E5%B8%83%E4%B8%AD%E3%81%A7%E3%81%99%E3%80%82%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E3%83%BB%E8%A1%A3%E8%A3%85%E5%B7%AE%E3%81%97%E6%9B%BF%E3%81%88%E5%BC%8F%E3%81%A7%E4%BD%BF%E3%81%88%E3%81%BE%E3%81%99%E3%80%82%20https%3A//leora0841-collab.github.io/%23card-galaxy%20%23%E3%82%8C%E3%81%8A%E3%82%89%E3%81%AE%E5%B9%BB%E6%83%B3%E8%83%8C%E6%99%AF" target="_blank" rel="noopener noreferrer">Blueskyでポスト</a>
       </div>
     </article>
-    <article class="card" id="card-moon">
+    <article class="card" id="card-moon" data-orient="portrait">
       <div class="card-head">
         <span class="emoji">🌕</span>
         <h2>満月と双子の銀河</h2>
@@ -389,7 +404,7 @@
         <a class="share-btn" href="https://bsky.app/intent/compose?text=%E5%B9%BB%E6%83%B3%E8%83%8C%E6%99%AF%E3%80%8C%E6%BA%80%E6%9C%88%E3%81%A8%E5%8F%8C%E5%AD%90%E3%81%AE%E9%8A%80%E6%B2%B3%E3%80%8D%E3%81%AE%E7%94%9F%E6%88%90%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%82%92%E9%85%8D%E5%B8%83%E4%B8%AD%E3%81%A7%E3%81%99%E3%80%82%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E5%B7%AE%E3%81%97%E6%9B%BF%E3%81%88%E5%BC%8F%E3%81%A7%E4%BD%BF%E3%81%88%E3%81%BE%E3%81%99%E3%80%82%20https%3A//leora0841-collab.github.io/%23card-moon%20%23%E3%82%8C%E3%81%8A%E3%82%89%E3%81%AE%E5%B9%BB%E6%83%B3%E8%83%8C%E6%99%AF" target="_blank" rel="noopener noreferrer">Blueskyでポスト</a>
       </div>
     </article>
-    <article class="card" id="card-azure">
+    <article class="card" id="card-azure" data-orient="portrait">
       <div class="card-head">
         <span class="emoji">💧</span>
         <h2>蒼薔薇と滝の水晶宮殿</h2>
@@ -428,7 +443,7 @@
         <a class="share-btn" href="https://bsky.app/intent/compose?text=%E5%B9%BB%E6%83%B3%E8%83%8C%E6%99%AF%E3%80%8C%E8%92%BC%E8%96%94%E8%96%87%E3%81%A8%E6%BB%9D%E3%81%AE%E6%B0%B4%E6%99%B6%E5%AE%AE%E6%AE%BF%E3%80%8D%E3%81%AE%E7%94%9F%E6%88%90%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%82%92%E9%85%8D%E5%B8%83%E4%B8%AD%E3%81%A7%E3%81%99%E3%80%82%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E5%B7%AE%E3%81%97%E6%9B%BF%E3%81%88%E5%BC%8F%E3%81%A7%E4%BD%BF%E3%81%88%E3%81%BE%E3%81%99%E3%80%82%20https%3A//leora0841-collab.github.io/%23card-azure%20%23%E3%82%8C%E3%81%8A%E3%82%89%E3%81%AE%E5%B9%BB%E6%83%B3%E8%83%8C%E6%99%AF" target="_blank" rel="noopener noreferrer">Blueskyでポスト</a>
       </div>
     </article>
-    <article class="card" id="card-gothic">
+    <article class="card" id="card-gothic" data-orient="landscape">
       <div class="card-head">
         <span class="emoji">🌙</span>
         <h2>黒灰と光屑の魔城展望台</h2>
@@ -467,7 +482,7 @@
         <a class="share-btn" href="https://bsky.app/intent/compose?text=%E5%B9%BB%E6%83%B3%E8%83%8C%E6%99%AF%E3%80%8C%E9%BB%92%E7%81%B0%E3%81%A8%E5%85%89%E5%B1%91%E3%81%AE%E9%AD%94%E5%9F%8E%E5%B1%95%E6%9C%9B%E5%8F%B0%E3%80%8D%E3%81%AE%E7%94%9F%E6%88%90%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%82%92%E9%85%8D%E5%B8%83%E4%B8%AD%E3%81%A7%E3%81%99%E3%80%82%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E5%B7%AE%E3%81%97%E6%9B%BF%E3%81%88%E5%BC%8F%E3%81%A7%E4%BD%BF%E3%81%88%E3%81%BE%E3%81%99%E3%80%82%20https%3A//leora0841-collab.github.io/%23card-gothic%20%23%E3%82%8C%E3%81%8A%E3%82%89%E3%81%AE%E5%B9%BB%E6%83%B3%E8%83%8C%E6%99%AF" target="_blank" rel="noopener noreferrer">Blueskyでポスト</a>
       </div>
     </article>
-    <article class="card" id="card-christmas">
+    <article class="card" id="card-christmas" data-orient="landscape">
       <div class="card-head">
         <span class="emoji">🎄</span>
         <h2>鏡の中のクリスマス</h2>
@@ -506,7 +521,7 @@
         <a class="share-btn" href="https://bsky.app/intent/compose?text=%E5%B9%BB%E6%83%B3%E8%83%8C%E6%99%AF%E3%80%8C%E9%8F%A1%E3%81%AE%E4%B8%AD%E3%81%AE%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%9E%E3%82%B9%E3%80%8D%E3%81%AE%E7%94%9F%E6%88%90%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%82%92%E9%85%8D%E5%B8%83%E4%B8%AD%E3%81%A7%E3%81%99%E3%80%82%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E5%B7%AE%E3%81%97%E6%9B%BF%E3%81%88%E5%BC%8F%E3%81%A7%E4%BD%BF%E3%81%88%E3%81%BE%E3%81%99%E3%80%82%20https%3A//leora0841-collab.github.io/%23card-christmas%20%23%E3%82%8C%E3%81%8A%E3%82%89%E3%81%AE%E5%B9%BB%E6%83%B3%E8%83%8C%E6%99%AF" target="_blank" rel="noopener noreferrer">Blueskyでポスト</a>
       </div>
     </article>
-    <article class="card" id="card-spring">
+    <article class="card" id="card-spring" data-orient="portrait">
       <div class="card-head">
         <span class="emoji">🌌</span>
         <h2>深き森の星泉</h2>
@@ -545,7 +560,7 @@
         <a class="share-btn" href="https://bsky.app/intent/compose?text=%E5%B9%BB%E6%83%B3%E8%83%8C%E6%99%AF%E3%80%8C%E6%B7%B1%E3%81%8D%E6%A3%AE%E3%81%AE%E6%98%9F%E6%B3%89%E3%80%8D%E3%81%AE%E7%94%9F%E6%88%90%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%82%92%E9%85%8D%E5%B8%83%E4%B8%AD%E3%81%A7%E3%81%99%E3%80%82%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E5%B7%AE%E3%81%97%E6%9B%BF%E3%81%88%E5%BC%8F%E3%81%A7%E4%BD%BF%E3%81%88%E3%81%BE%E3%81%99%E3%80%82%20https%3A//leora0841-collab.github.io/%23card-spring%20%23%E3%82%8C%E3%81%8A%E3%82%89%E3%81%AE%E5%B9%BB%E6%83%B3%E8%83%8C%E6%99%AF" target="_blank" rel="noopener noreferrer">Blueskyでポスト</a>
       </div>
     </article>
-    <article class="card" id="card-snow">
+    <article class="card" id="card-snow" data-orient="landscape">
       <div class="card-head">
         <span class="emoji">❄️</span>
         <h2>雪庭園とオーロラ</h2>
@@ -584,7 +599,7 @@
         <a class="share-btn" href="https://bsky.app/intent/compose?text=%E5%B9%BB%E6%83%B3%E8%83%8C%E6%99%AF%E3%80%8C%E9%9B%AA%E5%BA%AD%E5%9C%92%E3%81%A8%E3%82%AA%E3%83%BC%E3%83%AD%E3%83%A9%E3%80%8D%E3%81%AE%E7%94%9F%E6%88%90%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%82%92%E9%85%8D%E5%B8%83%E4%B8%AD%E3%81%A7%E3%81%99%E3%80%82%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E5%B7%AE%E3%81%97%E6%9B%BF%E3%81%88%E5%BC%8F%E3%81%A7%E4%BD%BF%E3%81%88%E3%81%BE%E3%81%99%E3%80%82%20https%3A//leora0841-collab.github.io/%23card-snow%20%23%E3%82%8C%E3%81%8A%E3%82%89%E3%81%AE%E5%B9%BB%E6%83%B3%E8%83%8C%E6%99%AF" target="_blank" rel="noopener noreferrer">Blueskyでポスト</a>
       </div>
     </article>
-    <article class="card" id="card-crystal">
+    <article class="card" id="card-crystal" data-orient="portrait">
       <div class="card-head">
         <span class="emoji">🔮</span>
         <h2>水晶の夜アトリエ</h2>
@@ -623,7 +638,7 @@
         <a class="share-btn" href="https://bsky.app/intent/compose?text=%E5%B9%BB%E6%83%B3%E8%83%8C%E6%99%AF%E3%80%8C%E6%B0%B4%E6%99%B6%E3%81%AE%E5%A4%9C%E3%82%A2%E3%83%88%E3%83%AA%E3%82%A8%E3%80%8D%E3%81%AE%E7%94%9F%E6%88%90%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%82%92%E9%85%8D%E5%B8%83%E4%B8%AD%E3%81%A7%E3%81%99%E3%80%82%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E5%B7%AE%E3%81%97%E6%9B%BF%E3%81%88%E5%BC%8F%E3%81%A7%E4%BD%BF%E3%81%88%E3%81%BE%E3%81%99%E3%80%82%20https%3A//leora0841-collab.github.io/%23card-crystal%20%23%E3%82%8C%E3%81%8A%E3%82%89%E3%81%AE%E5%B9%BB%E6%83%B3%E8%83%8C%E6%99%AF" target="_blank" rel="noopener noreferrer">Blueskyでポスト</a>
       </div>
     </article>
-    <article class="card" id="card-castle">
+    <article class="card" id="card-castle" data-orient="landscape">
       <div class="card-head">
         <span class="emoji">💎</span>
         <h2>虹色の天空ダイヤ城</h2>
@@ -662,7 +677,7 @@
         <a class="share-btn" href="https://bsky.app/intent/compose?text=%E5%B9%BB%E6%83%B3%E8%83%8C%E6%99%AF%E3%80%8C%E8%99%B9%E8%89%B2%E3%81%AE%E5%A4%A9%E7%A9%BA%E3%83%80%E3%82%A4%E3%83%A4%E5%9F%8E%E3%80%8D%E3%81%AE%E7%94%9F%E6%88%90%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%82%92%E9%85%8D%E5%B8%83%E4%B8%AD%E3%81%A7%E3%81%99%E3%80%82%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E5%B7%AE%E3%81%97%E6%9B%BF%E3%81%88%E5%BC%8F%E3%81%A7%E4%BD%BF%E3%81%88%E3%81%BE%E3%81%99%E3%80%82%20https%3A//leora0841-collab.github.io/%23card-castle%20%23%E3%82%8C%E3%81%8A%E3%82%89%E3%81%AE%E5%B9%BB%E6%83%B3%E8%83%8C%E6%99%AF" target="_blank" rel="noopener noreferrer">Blueskyでポスト</a>
       </div>
     </article>
-    <article class="card" id="card-atelier">
+    <article class="card" id="card-atelier" data-orient="landscape">
       <div class="card-head">
         <span class="emoji">🪶</span>
         <h2>羽根ペンの星屑アトリエ</h2>
@@ -727,6 +742,7 @@
     <li><span class="h-date">2026-12-11</span>表紙セクションを終了しました（目次はそのまま残しています）。</li>
     <li><span class="h-date">2026-12-12</span>シェア文と「使い方とお願い」から #れおらプロンプト を外しました（図書館の名前としての表記はそのままです）。</li>
     <li><span class="h-date">2026-12-14</span>「使い方とお願い」に注意事項を追加しました（作例画像の扱い、キャラクターの権利、商用利用について）。</li>
+    <li><span class="h-date">2026-12-21</span>目次に絞り込み（すべて／横長／縦長）を追加しました。カードと目次が連動して絞り込めます。</li>
   </ul>
 </section>
 <footer>
@@ -840,6 +856,18 @@ document.querySelectorAll("img[data-b64]").forEach(img => {
   if (lazyIO) lazyIO.observe(img); else loadImg(img);
 });
 
+document.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const f = btn.dataset.filter;
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("is-active", b === btn));
+    document.querySelectorAll("article.card[data-orient]").forEach(card => {
+      card.hidden = !(f === "all" || card.dataset.orient === f);
+    });
+    document.querySelectorAll(".toc li[data-orient]").forEach(li => {
+      li.hidden = !(f === "all" || li.dataset.orient === f);
+    });
+  });
+});
 document.querySelectorAll(".slider-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     const wrap = document.getElementById("slider-" + btn.dataset.key);
